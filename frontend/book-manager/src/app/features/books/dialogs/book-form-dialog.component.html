@@ -1,0 +1,46 @@
+<h2 mat-dialog-title>{{ isEditMode ? 'Edit Book' : 'Add Book' }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" class="book-form">
+    <mat-form-field appearance="outline">
+      <mat-label>Title</mat-label>
+      <input matInput formControlName="title" maxlength="200" />
+      <mat-error *ngIf="form.controls.title.hasError('required')">Title is required.</mat-error>
+      <mat-error *ngIf="form.controls.title.hasError('maxlength')">Title must be at most 200 characters.</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Author</mat-label>
+      <input matInput formControlName="author" maxlength="120" />
+      <mat-error *ngIf="form.controls.author.hasError('required')">Author is required.</mat-error>
+      <mat-error *ngIf="form.controls.author.hasError('maxlength')">Author must be at most 120 characters.</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>ISBN</mat-label>
+      <input matInput formControlName="isbn" />
+      <mat-hint>Digits and hyphens allowed. 10-13 digits after hyphens are removed.</mat-hint>
+      <mat-error *ngIf="form.controls.isbn.hasError('required')">ISBN is required.</mat-error>
+      <mat-error *ngIf="form.controls.isbn.hasError('pattern')">ISBN must contain only digits and hyphens.</mat-error>
+      <mat-error *ngIf="form.controls.isbn.hasError('isbnLength')">ISBN must be 10-13 digits after removing hyphens.</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Publication Date</mat-label>
+      <input matInput [matDatepicker]="picker" formControlName="publicationDate" />
+      <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+      <mat-error *ngIf="form.controls.publicationDate.hasError('required')">Publication date is required.</mat-error>
+    </mat-form-field>
+  </form>
+
+  <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="cancel()" [disabled]="isSaving">Cancel</button>
+  <button mat-flat-button color="primary" type="button" (click)="submit()" [disabled]="form.invalid || isSaving">
+    <mat-spinner *ngIf="isSaving" diameter="18"></mat-spinner>
+    <span *ngIf="!isSaving">{{ isEditMode ? 'Save Changes' : 'Create Book' }}</span>
+  </button>
+</mat-dialog-actions>
